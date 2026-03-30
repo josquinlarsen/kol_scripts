@@ -40,7 +40,7 @@ int get_adventures() {
     ));
     if (advs < my_adventures() || my_adventures() == 0) abort("You don't have enough adventures.");
     if (advs <= 0) {
-        print("No adventures requestion", "red");
+        print("No adventures requested", "red");
     }
     return advs;
 }
