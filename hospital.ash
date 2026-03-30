@@ -18,11 +18,19 @@
 //  - pulverize (y midriff scrubs)
 //  - autosell (z compression stockings)
 
+
 string olfact_surgeon(int round, monster opp, string text) {
-    if(opp != $monster[pygmy witch surgeon])
+    int olfactsToUse = 1;
+    monster olfactedMonster = get_property("olfactedMonster").to_monster();
+    if (olfactedMonster == $monster[pygmy witch surgeon]) {
         return get_ccs_action(round);
-    if(round == 1 && have_effect($effect[On the Trail]) < 1)
-        return "skill transcendent olfaction";
+    }
+    if(opp != $monster[pygmy witch surgeon]) {
+        return get_ccs_action(round);
+    }
+    if(round == 1 && have_skill($skill[Transcendent Olfaction]) && get_property("_olfactionsUsed").to_int() < olfactsToUse) {
+        return "skill Transcendent Olfaction";
+    }
     return get_ccs_action(round - 1);
 }
 
@@ -37,13 +45,12 @@ int get_adventures() {
     return advs;
 }
 
-int mirror_count = 0;
-int scrubs_count = 0;
-int stocking_count = 0;
-
 void main() {
     int advs = get_adventures();
     int turns = 0;
+    int mirror_count = 0;
+    int scrubs_count = 0;
+    int stocking_count = 0;
     location hospital = $location[The Hidden Hospital];
     item mirror = $item[head mirror];
     item scrubs = $item[midriff scrubs];
@@ -68,17 +75,17 @@ void main() {
         }
     }
 
-    print("You received:); 
-    print(""+mirror_count+ "mirrors, "blue");
-    print(""+scrubs_count+ "scrubs", "blue);
-    print(""+stocking_count+ "stockings", "blue");
+    print("You received:"); 
+    print(""+mirror_count+ " mirrors, "blue");
+    print(""+scrubs_count+ " scrubs", "blue");
+    print(""+stocking_count+ " stockings", "blue");
     
     if (stocking_count > 0) {
-        print("Selling"+stocking_count+ "stockings);
+        print("Selling "+stocking_count+ " stockings");
         autosell(stocking_count, stockings)
     }
     if (scrubs_count > 0) {
-        print("Pulverizing" +scrubs_count+ "scrubs", "blue");
+        print("Pulverizing " +scrubs_count+ "scrubs", "blue");
         pulverize(scrubs_count, scrubs);
     }
  }
