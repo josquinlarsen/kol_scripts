@@ -1,3 +1,4 @@
+script "hospital.ash";
 
 // get number of adventures
 // set up:
