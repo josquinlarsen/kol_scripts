@@ -46,47 +46,46 @@ int get_adventures() {
     return advs;
 }
 
-void main() {
-    int advs = get_adventures();
+void main(int adventures) {
+    //int advs = get_adventures();
+    int advs = adventures;
     int turns = 0;
+    
     int mirror_count = 0;
-    int scrubs_count = 0;
-    int stocking_count = 0;
+
     location hospital = $location[The Hidden Hospital];
     item mirror = $item[head mirror];
     item scrubs = $item[midriff scrubs];
-    item stocking = $item[compression stockings];
+    item stocking = $item[compression stocking];
 
-    macro combat_macro;
-    combat_macro.add("skill Cannelloni Canon");
+    int scrubs_start = item_amount(scrubs);
+    int stocking_start = item_amount(stocking);
+    String cannon = "Cannelloni Cannon";
+    String combat_macro = "skill Cannelloni Cannon;";
 
     while (turns < advs) {
-        adv1(hospital, "olfact_surgeon", combat_macro);
+        adv1(hospital, -1, combat_macro);
         turns += 1;
         
-        if (have_effect($effect[beaten_up]) == 0) {
-            results = extract_items( last_message() );
-            print("You acquired the following items:", "green");
-            foreach it, number in results:
-                print(""+number+", "+it, "blue:);
-                if (it == mirror) {mirror_count += 1;}
-                closet_put(mirror, 1);
-                if (it == scrubs) {scrubs_count += 1;}
-                if (it == stocking) {stocking_count += 1;}
+        if (have_effect($effect[beaten up]) == 0) {
+            int got_mirror = item_amount(mirror);
+            if (got_mirror == 1) {
+                mirror_count += 1;
+                put_closet(mirror, 1);
+            }
         }
     }
 
     print("You received:"); 
-    print(""+mirror_count+ " mirrors, "blue");
-    print(""+scrubs_count+ " scrubs", "blue");
-    print(""+stocking_count+ " stockings", "blue");
-    
-    if (stocking_count > 0) {
-        print("Selling "+stocking_count+ " stockings");
-        autosell(stocking_count, stockings)
+    int final_scrubs = item_amount(scrubs) - scrubs_start;
+    int final_stocking = item_amount(stocking) - stocking_start;
+    print(""+mirror_count+ " mirrors", "blue");
+    if (final_scrubs > 0) {
+        print("Got "+final_scrubs+ " scrubs", "blue");
     }
-    if (scrubs_count > 0) {
-        print("Pulverizing " +scrubs_count+ "scrubs", "blue");
-        pulverize(scrubs_count, scrubs);
+    if (final_stocking > 0) {
+        print("Got "+final_stocking+ " stockings", "blue");
+        print("Selling "+final_stocking+ " stockings", "green");
+        autosell(final_stocking, stocking);
     }
  }
